@@ -1,0 +1,352 @@
+/* ==========================================================================
+   Systems & OS Dashboard — shared stylesheet
+   Used by: index.html, os-project.html, journal.html
+   ========================================================================== */
+
+:root{
+  --bg:#faf9f6;
+  --surface:#ffffff;
+  --border:#e6e4dd;
+  --text:#1c1c1a;
+  --text-secondary:#6b6a63;
+  --text-muted:#a3a199;
+  --accent:#2f6f4f;
+  --accent-bg:#eaf3ee;
+  --gate-bg:#e6f4ea;
+  --gate-text:#1f6b3f;
+  --gate-border:#bfe0cc;
+  --danger:#b3432f;
+  --danger-bg:#fbeae6;
+  --radius:8px;
+}
+html[data-theme="dark"]{
+  --bg:#161614;
+  --surface:#201f1c;
+  --border:#34332e;
+  --text:#eeece6;
+  --text-secondary:#a19f96;
+  --text-muted:#6f6d65;
+  --accent:#5aab84;
+  --accent-bg:#1e2c25;
+  --gate-bg:#1c2e22;
+  --gate-text:#79cf9f;
+  --gate-border:#2d4a38;
+  --danger:#d9836a;
+  --danger-bg:#2c1e1a;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  transition:background .15s ease, color .15s ease;
+}
+.wrap{max-width:780px;margin:0 auto;padding:24px 20px 100px}
+
+/* ---- Top navigation ---- */
+.top-nav{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+}
+.top-nav-inner{
+  max-width:780px;
+  margin:0 auto;
+  padding:14px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.nav-brand{
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.02em;
+  color:var(--text);
+  white-space:nowrap;
+}
+.nav-links{
+  display:flex;
+  gap:4px;
+  flex-wrap:wrap;
+}
+.nav-links a{
+  font-size:13px;
+  color:var(--text-secondary);
+  text-decoration:none;
+  padding:6px 10px;
+  border-radius:var(--radius);
+  border:1px solid transparent;
+  white-space:nowrap;
+}
+.nav-links a:hover{color:var(--text);border-color:var(--border)}
+.nav-links a.current{
+  color:var(--accent);
+  background:var(--accent-bg);
+  border-color:var(--accent);
+  font-weight:600;
+}
+
+/* ---- Header ---- */
+header{margin-bottom:28px}
+.header-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+h1{font-size:22px;font-weight:600;margin:0 0 4px;letter-spacing:-0.01em}
+.subtitle{font-size:14px;color:var(--text-secondary);margin:0 0 20px}
+
+.theme-toggle{
+  display:flex;align-items:center;gap:6px;
+  padding:7px 12px;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  background:var(--surface);
+  color:var(--text-secondary);
+  font-size:12.5px;
+  cursor:pointer;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.theme-toggle:hover{border-color:var(--text-muted);color:var(--text)}
+.theme-toggle svg{width:14px;height:14px;flex-shrink:0}
+.icon-moon{display:none}
+html[data-theme="dark"] .icon-sun{display:none}
+html[data-theme="dark"] .icon-moon{display:block}
+
+/* ---- Progress card ---- */
+.progress-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:16px 18px;
+}
+.progress-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;flex-wrap:wrap;gap:6px}
+.progress-count{font-size:14px;font-weight:600}
+.progress-pct{font-size:13px;color:var(--text-secondary)}
+.progress-track{height:6px;background:var(--border);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:var(--accent);width:0%;transition:width .25s ease}
+
+/* ---- Toolbar ---- */
+.toolbar{
+  display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+  margin:20px 0 24px;
+}
+input[type="text"], input[type="date"], input[type="number"], textarea, select{
+  font-family:inherit;
+  padding:8px 12px;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  background:var(--surface);
+  font-size:13px;
+  color:var(--text);
+}
+.toolbar input[type="text"]{flex:1;min-width:160px}
+input[type="text"]:focus, input[type="date"]:focus, input[type="number"]:focus, textarea:focus, select:focus{
+  outline:2px solid var(--accent);outline-offset:1px;
+}
+button{
+  font-family:inherit;
+  padding:8px 12px;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  background:var(--surface);
+  color:var(--text);
+  font-size:13px;
+  cursor:pointer;
+}
+button:hover{border-color:var(--text-muted)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{opacity:.92}
+button.danger{color:var(--danger)}
+button.danger:hover{border-color:var(--danger)}
+.toggle-btn.active{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+
+/* ---- Phase / section labels ---- */
+.phase-label{
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--text-muted);
+  margin:28px 0 10px;
+}
+.phase-label:first-of-type{margin-top:0}
+
+/* ---- Collapsible level/section cards ---- */
+details.level{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  margin-bottom:10px;
+  overflow:hidden;
+}
+details.level > summary{
+  list-style:none;
+  cursor:pointer;
+  padding:13px 16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+details.level > summary::-webkit-details-marker{display:none}
+.level-head-left{display:flex;flex-direction:column;gap:2px;min-width:0}
+.level-title{font-size:14px;font-weight:600}
+.level-sub{font-size:12px;color:var(--text-secondary)}
+.level-head-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.level-progress{font-size:12px;color:var(--text-secondary);white-space:nowrap}
+.chev{color:var(--text-muted);transition:transform .15s;font-size:11px}
+details[open] .chev{transform:rotate(90deg)}
+
+.topics{padding:2px 16px 14px;border-top:1px solid var(--border)}
+.topic-group-name{
+  font-size:11px;
+  color:var(--text-muted);
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  margin:12px 0 6px;
+}
+.topic{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:6px 0;
+  flex-wrap:wrap;
+}
+.topic input[type="checkbox"]{
+  margin-top:3px;
+  width:15px;height:15px;
+  accent-color:var(--accent);
+  flex-shrink:0;
+  cursor:pointer;
+}
+.topic label{
+  font-size:13.5px;
+  cursor:pointer;
+  flex:1;
+  min-width:120px;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.topic.checked label{color:var(--text-muted);text-decoration:line-through}
+.gate-tag{
+  font-size:10.5px;
+  font-weight:600;
+  color:var(--gate-text);
+  background:var(--gate-bg);
+  border:1px solid var(--gate-border);
+  border-radius:4px;
+  padding:1px 6px;
+  letter-spacing:.02em;
+}
+.topic.hidden{display:none}
+details.level.hidden{display:none}
+
+/* ---- Status dropdown (OS project tracker) ---- */
+.status-select{
+  font-size:11.5px;
+  padding:4px 8px;
+  border-radius:6px;
+  border:1px solid var(--border);
+  background:var(--bg);
+  color:var(--text-secondary);
+  cursor:pointer;
+  flex-shrink:0;
+}
+.status-select[data-status="Finished"]{color:var(--accent);border-color:var(--accent);background:var(--accent-bg)}
+.status-select[data-status="Building"],
+.status-select[data-status="Testing"]{color:#9a7a1f;border-color:#e0c67d;background:#fbf3dc}
+html[data-theme="dark"] .status-select[data-status="Building"],
+html[data-theme="dark"] .status-select[data-status="Testing"]{color:#e0c67d;background:#332c15;border-color:#5a4c22}
+.status-select[data-status="Needs Refactor"]{color:var(--danger);border-color:var(--danger);background:var(--danger-bg)}
+
+/* ---- Milestones ---- */
+.milestones-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
+  gap:8px;
+}
+.milestone{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:12px 14px;
+}
+.milestone input[type="checkbox"]{
+  width:16px;height:16px;
+  accent-color:var(--accent);
+  cursor:pointer;
+  flex-shrink:0;
+}
+.milestone label{font-size:13.5px;cursor:pointer}
+.milestone.checked label{color:var(--text-muted);text-decoration:line-through}
+.milestone.checked{border-color:var(--accent);background:var(--accent-bg)}
+
+/* ---- Journal ---- */
+.journal-form{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:18px;
+  margin-bottom:24px;
+  display:grid;
+  gap:12px;
+}
+.journal-form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.journal-form-row.single{grid-template-columns:1fr}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted)}
+.field textarea{resize:vertical;min-height:60px}
+.journal-form-actions{display:flex;gap:8px;justify-content:flex-end}
+
+.entry-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  margin-bottom:12px;
+  padding:16px 18px;
+}
+.entry-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.entry-title{font-size:14px;font-weight:600}
+.entry-meta{font-size:12px;color:var(--text-secondary)}
+.entry-actions{display:flex;gap:6px;flex-shrink:0}
+.entry-actions button{padding:5px 9px;font-size:12px}
+.entry-field{margin:8px 0}
+.entry-field-label{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);margin-bottom:2px}
+.entry-field-value{font-size:13.5px;white-space:pre-wrap;color:var(--text)}
+.entry-empty{color:var(--text-muted);font-style:italic}
+.empty-state{
+  text-align:center;
+  color:var(--text-muted);
+  font-size:13.5px;
+  padding:40px 20px;
+  border:1px dashed var(--border);
+  border-radius:var(--radius);
+}
+
+/* ---- Footer ---- */
+footer{
+  margin-top:32px;
+  padding-top:16px;
+  border-top:1px solid var(--border);
+  font-size:12px;
+  color:var(--text-muted);
+  text-align:center;
+}
+footer button{margin-top:10px}
+
+/* ---- Responsive ---- */
+@media (max-width:520px){
+  .journal-form-row{grid-template-columns:1fr}
+  .header-top{flex-direction:column}
+}

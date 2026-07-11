@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Development Journal · Systems &amp; OS Dashboard</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="journal">
+
+<nav class="top-nav">
+  <div class="top-nav-inner">
+    <span class="nav-brand">Systems &amp; OS Dashboard</span>
+    <div class="nav-links">
+      <a href="index.html">Learning Roadmap</a>
+      <a href="os-project.html">OS Development</a>
+      <a href="journal.html">Development Journal</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header>
+    <div class="header-top">
+      <div>
+        <h1>Development Journal</h1>
+        <p class="subtitle">Log every OS development session. Entries save automatically in this browser.</p>
+      </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+        <span id="themeLabel">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <form class="journal-form" id="journalForm">
+    <div class="progress-top" style="margin-bottom:0">
+      <span class="progress-count" id="journalFormTitle">New session entry</span>
+      <button type="button" id="cancelEditBtn" style="display:none">Cancel edit</button>
+    </div>
+
+    <div class="journal-form-row">
+      <div class="field">
+        <label for="entryDate">Date</label>
+        <input type="date" id="entryDate" required>
+      </div>
+      <div class="field">
+        <label for="entrySession">Session number</label>
+        <input type="number" id="entrySession" min="1" required>
+      </div>
+    </div>
+
+    <div class="journal-form-row">
+      <div class="field">
+        <label for="entryTime">Time spent</label>
+        <input type="text" id="entryTime" placeholder="e.g. 2h 30m">
+      </div>
+      <div class="field">
+        <label for="entryGoal">Goal</label>
+        <input type="text" id="entryGoal" placeholder="What were you trying to do?">
+      </div>
+    </div>
+
+    <div class="journal-form-row single">
+      <div class="field">
+        <label for="entryImplemented">What was implemented</label>
+        <textarea id="entryImplemented" placeholder="Describe what you built or changed"></textarea>
+      </div>
+    </div>
+
+    <div class="journal-form-row">
+      <div class="field">
+        <label for="entryBugs">Bugs encountered</label>
+        <textarea id="entryBugs" placeholder="What broke?"></textarea>
+      </div>
+      <div class="field">
+        <label for="entryBugFix">How the bug was fixed</label>
+        <textarea id="entryBugFix" placeholder="How did you fix it?"></textarea>
+      </div>
+    </div>
+
+    <div class="journal-form-row">
+      <div class="field">
+        <label for="entryLearned">What I learned</label>
+        <textarea id="entryLearned" placeholder="Key takeaways"></textarea>
+      </div>
+      <div class="field">
+        <label for="entryNext">Next steps</label>
+        <textarea id="entryNext" placeholder="What's next?"></textarea>
+      </div>
+    </div>
+
+    <div class="journal-form-actions">
+      <button type="submit" class="primary">Save entry</button>
+    </div>
+  </form>
+
+  <div class="toolbar">
+    <input type="text" id="journalSearch" placeholder="Search entries…">
+    <span class="progress-pct" id="entryCount">0 entries</span>
+    <button id="exportBtn">Export JSON</button>
+    <label for="importInput" style="display:contents">
+      <button type="button" onclick="document.getElementById('importInput').click()">Import JSON</button>
+    </label>
+    <input type="file" id="importInput" accept="application/json" style="display:none">
+  </div>
+
+  <div id="journalList"></div>
+  <div class="empty-state" id="journalEmpty" style="display:none"></div>
+
+  <footer>
+    Data stays in this browser only, nothing is sent anywhere.
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
